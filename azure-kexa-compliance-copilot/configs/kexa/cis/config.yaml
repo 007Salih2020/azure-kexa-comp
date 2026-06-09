@@ -1,0 +1,16 @@
+{
+  "profile": "cis",
+  "description": "Azure CIS-oriented review using the Kexa sample benchmark profile.",
+  "rules_directory": "../kexa-samples/samples/azure/check-cis-benchmark/rules",
+  "special_config": {
+    "azure": [
+      {
+        "description": "Azure CIS benchmark review",
+        "prefix": "KEXAIO_",
+        "rules": ["azureCisCompliance"]
+      }
+    ]
+  },
+  "rule_files": ["azureCisCompliance.yaml"],
+  "extra_args": ["-a", "-s", "--to", "stdout"]
+}

@@ -1,0 +1,16 @@
+{
+  "profile": "orphaned",
+  "description": "Azure orphaned-resource review using the Kexa sample rule set.",
+  "rules_directory": "../kexa-samples/samples/azure/check-idle-or-orphaned-resources/rules",
+  "special_config": {
+    "azure": [
+      {
+        "description": "Azure orphaned resource review",
+        "prefix": "KEXAIO_",
+        "rules": ["azureOrphanResources"]
+      }
+    ]
+  },
+  "rule_files": ["azureOrphanResources.yaml"],
+  "extra_args": ["-a", "-s", "--to", "stdout"]
+}

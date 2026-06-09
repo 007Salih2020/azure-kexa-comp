@@ -1,0 +1,18 @@
+{
+  "generation_timestamp": "2026-03-25T09:05:00Z",
+  "scan_profile": "basic",
+  "included_files": [
+    {
+      "path": "sample_findings.json",
+      "sha256": "9f9053f657b86cb63245bef4b8ce313a88e3a3518088782782b53052bd6a905b"
+    },
+    {
+      "path": "sample_report.md",
+      "sha256": "47a787a6ea2890bf0afdb208f4e820c4dee70427296f7534015e9f42cac1ee3c"
+    }
+  ],
+  "tool_versions": {
+    "python": "3.11+",
+    "kexa": "external"
+  }
+}

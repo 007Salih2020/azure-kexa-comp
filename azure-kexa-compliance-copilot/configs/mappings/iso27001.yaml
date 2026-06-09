@@ -1,0 +1,36 @@
+{
+  "framework": "ISO 27001",
+  "version": "2022",
+  "mappings": [
+    {
+      "control_id": "8.20",
+      "control_title": "Network security",
+      "match": {
+        "providers": ["azure"],
+        "rule_name_contains": ["nsg", "management-ports", "public ip"],
+        "resource_type_contains": ["networksecuritygroups", "publicipaddresses"]
+      },
+      "mapping_rationale": "Network exposure findings on {resource_type} align to {framework} control {control_id}."
+    },
+    {
+      "control_id": "8.24",
+      "control_title": "Use of cryptography",
+      "match": {
+        "providers": ["azure"],
+        "rule_name_contains": ["https-only", "secure transfer", "disk-encryption", "encryption"],
+        "resource_type_contains": ["storageaccounts", "virtualmachines"]
+      },
+      "mapping_rationale": "Transport and at-rest encryption findings align to {framework} control {control_id}."
+    },
+    {
+      "control_id": "5.9",
+      "control_title": "Inventory of information and other associated assets",
+      "match": {
+        "providers": ["azure"],
+        "rule_name_contains": ["orphaned", "unused"],
+        "resource_type_contains": ["publicipaddresses"]
+      },
+      "mapping_rationale": "Orphaned asset findings support {framework} control {control_id} for asset inventory hygiene."
+    }
+  ]
+}

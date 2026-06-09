@@ -1,0 +1,16 @@
+{
+  "profile": "basic",
+  "description": "Azure baseline posture review using the Kexa Azure sample rule set.",
+  "rules_directory": "../kexa-samples/samples/azure/check-basic-compliance/rules",
+  "special_config": {
+    "azure": [
+      {
+        "description": "Azure baseline compliance posture review",
+        "prefix": "KEXAIO_",
+        "rules": ["azure"]
+      }
+    ]
+  },
+  "rule_files": ["azure.yaml"],
+  "extra_args": ["-a", "-s", "--to", "stdout"]
+}

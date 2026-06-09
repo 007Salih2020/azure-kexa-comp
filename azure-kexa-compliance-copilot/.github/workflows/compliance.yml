@@ -1,0 +1,45 @@
+name: compliance-ci
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: |
+          python -m compileall src tests ui.py
+          bash -n start.sh
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Example full run
+        run: |
+          python -m src.main full-run \
+            --profile basic \
+            --raw-file examples/sample_findings.json \
+            --run-dir runs/ci/basic \
+            --skip-notify
+
+      - name: Upload example artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: compliance-example-artifacts
+          path: runs/ci/basic

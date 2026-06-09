@@ -1,0 +1,47 @@
+{
+  "framework": "CIS Azure Foundations Benchmark",
+  "version": "1.5.0",
+  "mappings": [
+    {
+      "control_id": "3.1",
+      "control_title": "Ensure secure transfer required is enabled on Storage Accounts",
+      "match": {
+        "providers": ["azure"],
+        "rule_name_contains": ["https-only", "secure transfer"],
+        "resource_type_contains": ["storageaccounts"]
+      },
+      "mapping_rationale": "Matched storage account transport findings to {framework} {control_id} based on rule name {rule_name}."
+    },
+    {
+      "control_id": "6.1",
+      "control_title": "Ensure network security groups restrict management ports from the internet",
+      "match": {
+        "providers": ["azure"],
+        "rule_name_contains": ["nsg", "management-ports", "3389", "22"],
+        "resource_type_contains": ["networksecuritygroups"],
+        "severities": ["high", "critical"]
+      },
+      "mapping_rationale": "Matched exposed management-plane access on {resource_type} to {framework} {control_id}."
+    },
+    {
+      "control_id": "7.7",
+      "control_title": "Ensure encryption is enabled for virtual machine disks",
+      "match": {
+        "providers": ["azure"],
+        "rule_name_contains": ["disk-encryption", "encryption"],
+        "resource_type_contains": ["virtualmachines"]
+      },
+      "mapping_rationale": "Matched encryption-related compute findings to {framework} {control_id}."
+    },
+    {
+      "control_id": "2.4",
+      "control_title": "Ensure unused public IP addresses are identified and remediated",
+      "match": {
+        "providers": ["azure"],
+        "rule_name_contains": ["orphaned-public-ip", "unused public ip", "orphaned"],
+        "resource_type_contains": ["publicipaddresses"]
+      },
+      "mapping_rationale": "Matched idle public IP exposure and cost signals to {framework} {control_id}."
+    }
+  ]
+}

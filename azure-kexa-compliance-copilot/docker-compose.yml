@@ -1,0 +1,12 @@
+services:
+  compliance-copilot:
+    build:
+      context: .
+    env_file:
+      - .env
+    volumes:
+      - ./:/app
+    ports:
+      - "${PORT:-8501}:8501"
+    command: >
+      bash -lc "./start.sh ${PORT:-8501}"

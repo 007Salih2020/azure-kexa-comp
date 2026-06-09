@@ -1,0 +1,46 @@
+{
+  "framework": "Azure Security Benchmark",
+  "version": "v3",
+  "mappings": [
+    {
+      "control_id": "NS-1",
+      "control_title": "Establish network segmentation boundaries",
+      "match": {
+        "providers": ["azure"],
+        "rule_name_contains": ["nsg", "management-ports", "3389", "22"],
+        "resource_type_contains": ["networksecuritygroups"]
+      },
+      "mapping_rationale": "NSG exposure findings align to {framework} {control_id} for segmentation and ingress control."
+    },
+    {
+      "control_id": "DP-3",
+      "control_title": "Encrypt sensitive data in transit",
+      "match": {
+        "providers": ["azure"],
+        "rule_name_contains": ["https-only", "secure transfer"],
+        "resource_type_contains": ["storageaccounts"]
+      },
+      "mapping_rationale": "Storage account HTTPS enforcement findings align to {framework} {control_id}."
+    },
+    {
+      "control_id": "DP-5",
+      "control_title": "Encrypt sensitive data at rest",
+      "match": {
+        "providers": ["azure"],
+        "rule_name_contains": ["disk-encryption", "encryption"],
+        "resource_type_contains": ["virtualmachines"]
+      },
+      "mapping_rationale": "Virtual machine disk encryption findings align to {framework} {control_id}."
+    },
+    {
+      "control_id": "AM-2",
+      "control_title": "Use only approved services",
+      "match": {
+        "providers": ["azure"],
+        "rule_name_contains": ["orphaned-public-ip", "orphaned"],
+        "resource_type_contains": ["publicipaddresses"]
+      },
+      "mapping_rationale": "Unused or orphaned internet-facing resources align to {framework} {control_id}."
+    }
+  ]
+}

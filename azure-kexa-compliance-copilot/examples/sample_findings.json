@@ -1,0 +1,84 @@
+{
+  "timestamp": "2026-03-25T09:00:00Z",
+  "rules": [
+    {
+      "name": "storage-account-https-only-disabled",
+      "description": "Storage accounts must require HTTPS traffic and disable insecure transport.",
+      "level": 2,
+      "cloudProvider": "azure",
+      "objectName": "StorageManagementClient.storageAccounts",
+      "resources": [
+        {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-security/providers/Microsoft.Storage/storageAccounts/prodsa01",
+          "name": "prodsa01",
+          "type": "Microsoft.Storage/storageAccounts",
+          "location": "westeurope",
+          "subscriptionId": "11111111-1111-1111-1111-111111111111",
+          "properties": {
+            "supportsHttpsTrafficOnly": false,
+            "allowBlobPublicAccess": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "nsg-allows-internet-to-management-ports",
+      "description": "Network security groups should not expose SSH or RDP to the public internet.",
+      "level": 3,
+      "cloudProvider": "azure",
+      "objectName": "NetworkManagementClient.networkSecurityGroups",
+      "resources": [
+        {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-network/providers/Microsoft.Network/networkSecurityGroups/nsg-prod-01",
+          "name": "nsg-prod-01",
+          "type": "Microsoft.Network/networkSecurityGroups",
+          "location": "westeurope",
+          "subscriptionId": "11111111-1111-1111-1111-111111111111",
+          "securityRule": "Allow-RDP-Internet",
+          "destinationPortRange": "3389"
+        }
+      ]
+    },
+    {
+      "name": "vm-disk-encryption-not-enabled",
+      "description": "Virtual machine OS disks should be encrypted with platform-managed or customer-managed keys.",
+      "level": 2,
+      "cloudProvider": "azure",
+      "objectName": "ComputeManagementClient.virtualMachines",
+      "resources": [
+        {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-compute/providers/Microsoft.Compute/virtualMachines/prod-vm-01",
+          "name": "prod-vm-01",
+          "type": "Microsoft.Compute/virtualMachines",
+          "location": "westeurope",
+          "subscriptionId": "11111111-1111-1111-1111-111111111111",
+          "osDisk": {
+            "encryption": {
+              "enabled": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "orphaned-public-ip-address",
+      "description": "Unused public IP addresses should be released to reduce attack surface and cost.",
+      "level": 1,
+      "cloudProvider": "azure",
+      "objectName": "NetworkManagementClient.publicIPAddresses",
+      "resources": [
+        {
+          "id": "/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/rg-network/providers/Microsoft.Network/publicIPAddresses/pip-orphaned-01",
+          "name": "pip-orphaned-01",
+          "type": "Microsoft.Network/publicIPAddresses",
+          "location": "westeurope",
+          "subscriptionId": "11111111-1111-1111-1111-111111111111",
+          "sku": {
+            "name": "Standard"
+          },
+          "attached": false
+        }
+      ]
+    }
+  ]
+}
